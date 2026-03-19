@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vehicle_actuator_udp.udp_interface module &mdash; vehicle_actuator_udp 0.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7026087e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Standard Documents" href="standards.html" />
+    <link rel="prev" title="vehicle_actuator_udp.actuator_node module" href="vehicle_actuator_udp.actuator_node.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            vehicle_actuator_udp
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">Python API</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="vehicle_actuator_udp.html">vehicle_actuator_udp package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="vehicle_actuator_udp.html#submodules">Submodules</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="vehicle_actuator_udp.actuator_node.html">vehicle_actuator_udp.actuator_node module</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">vehicle_actuator_udp.udp_interface module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="vehicle_actuator_udp.html#module-vehicle_actuator_udp">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="standards.html">Standard Documents</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="standard_docs/PACKAGE.html">PACKAGE</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">vehicle_actuator_udp</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">vehicle_actuator_udp</a></li>
+          <li class="breadcrumb-item"><a href="vehicle_actuator_udp.html">vehicle_actuator_udp package</a></li>
+      <li class="breadcrumb-item active">vehicle_actuator_udp.udp_interface module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/vehicle_actuator_udp.udp_interface.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-vehicle_actuator_udp.udp_interface">
+<span id="vehicle-actuator-udp-udp-interface-module"></span><h1>vehicle_actuator_udp.udp_interface module<a class="headerlink" href="#module-vehicle_actuator_udp.udp_interface" title="Link to this heading"></a></h1>
+<p>Vehicle Actuator Interface via UDP/Ethernet</p>
+<p>Communicates with Teensy 4.1 CAN Master over Ethernet.</p>
+<dl class="simple">
+<dt>Protocol:</dt><dd><dl class="simple">
+<dt>Commands:</dt><dd><p>E 1|0      -&gt; estop on/off
+T 0..1     -&gt; throttle
+M N|D|S|R  -&gt; mode (Neutral/Drive/Sport/Reverse)
+B 0..1     -&gt; brake
+S -1..1    -&gt; steer (left -, right +)
+C          -&gt; center steering
+A E=0 T=0.5 M=D B=0 S=0.1  -&gt; all-in-one
+P          -&gt; request state (returns JSON)</p>
+</dd>
+<dt>Response (JSON):</dt><dd><p>{“e”:0,”t”:0.500,”m”:”D”,”b”:0.000,”s”:0.100,”w”:1}</p>
+</dd>
+</dl>
+</dd>
+<dt>Network:</dt><dd><p>Default IP: 192.168.13.177
+Default Port: 5005
+Watchdog: 500ms (Teensy triggers E-stop if no command received)</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vehicle_actuator_udp.udp_interface.</span></span><span class="sig-name descname"><span class="pre">ActuatorState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">throttle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'N'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brake</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">watchdog_active</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Current actuator state from Teensy.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.brake">
+<span class="sig-name descname"><span class="pre">brake</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.brake" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.estop">
+<span class="sig-name descname"><span class="pre">estop</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.estop" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.mode">
+<span class="sig-name descname"><span class="pre">mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'N'</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.mode" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.steer">
+<span class="sig-name descname"><span class="pre">steer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.steer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.throttle">
+<span class="sig-name descname"><span class="pre">throttle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.throttle" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.timestamp">
+<span class="sig-name descname"><span class="pre">timestamp</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.0</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.timestamp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.ActuatorState.watchdog_active">
+<span class="sig-name descname"><span class="pre">watchdog_active</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.ActuatorState.watchdog_active" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">vehicle_actuator_udp.udp_interface.</span></span><span class="sig-name descname"><span class="pre">VehicleActuatorUDP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ip</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'192.168.13.177'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5005</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keepalive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keepalive_interval</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Vehicle actuator interface via UDP/Ethernet.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.center_steering">
+<span class="sig-name descname"><span class="pre">center_steering</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.center_steering" title="Link to this definition"></a></dt>
+<dd><p>Center steering (send center pulse command).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.close" title="Link to this definition"></a></dt>
+<dd><p>Close UDP socket and stop keepalive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.estop">
+<span class="sig-name descname"><span class="pre">estop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.estop" title="Link to this definition"></a></dt>
+<dd><p>Emergency stop.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.get_state">
+<span class="sig-name descname"><span class="pre">get_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vehicle_actuator_udp.udp_interface.ActuatorState" title="vehicle_actuator_udp.udp_interface.ActuatorState"><span class="pre">ActuatorState</span></a></span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.get_state" title="Link to this definition"></a></dt>
+<dd><p>Get cached actuator state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.is_connected">
+<span class="sig-name descname"><span class="pre">is_connected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.is_connected" title="Link to this definition"></a></dt>
+<dd><p>Check if socket is open.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.open" title="Link to this definition"></a></dt>
+<dd><p>Open UDP socket and start keepalive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.ping">
+<span class="sig-name descname"><span class="pre">ping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.ping" title="Link to this definition"></a></dt>
+<dd><p>Check if Teensy is responding.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.request_state">
+<span class="sig-name descname"><span class="pre">request_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vehicle_actuator_udp.udp_interface.ActuatorState" title="vehicle_actuator_udp.udp_interface.ActuatorState"><span class="pre">ActuatorState</span></a></span></span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.request_state" title="Link to this definition"></a></dt>
+<dd><p>Request current state from Teensy (blocking).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.send_all">
+<span class="sig-name descname"><span class="pre">send_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">throttle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">brake</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.send_all" title="Link to this definition"></a></dt>
+<dd><p>Send all values in single UDP packet.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_brake">
+<span class="sig-name descname"><span class="pre">set_brake</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_brake" title="Link to this definition"></a></dt>
+<dd><p>Set brake 0..1.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_mode">
+<span class="sig-name descname"><span class="pre">set_mode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_mode" title="Link to this definition"></a></dt>
+<dd><p>Set drive mode: N, D, S, or R.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_steer_deg">
+<span class="sig-name descname"><span class="pre">set_steer_deg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degrees</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mech_limit_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">28.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_steer_deg" title="Link to this definition"></a></dt>
+<dd><p>Set steering in degrees. Converts to normalized using mechanical limit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_steer_norm">
+<span class="sig-name descname"><span class="pre">set_steer_norm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_steer_norm" title="Link to this definition"></a></dt>
+<dd><p>Set steering -1..1 (left=-1, right=+1).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_throttle">
+<span class="sig-name descname"><span class="pre">set_throttle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vehicle_actuator_udp.udp_interface.VehicleActuatorUDP.set_throttle" title="Link to this definition"></a></dt>
+<dd><p>Set throttle 0..1.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="vehicle_actuator_udp.actuator_node.html" class="btn btn-neutral float-left" title="vehicle_actuator_udp.actuator_node module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="standards.html" class="btn btn-neutral float-right" title="Standard Documents" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright The &lt;vehicle_actuator_udp&gt; Contributors. License: TODO: License declaration.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

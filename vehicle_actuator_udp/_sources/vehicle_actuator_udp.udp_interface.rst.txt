@@ -1,0 +1,7 @@
+vehicle\_actuator\_udp.udp\_interface module
+============================================
+
+.. automodule:: vehicle_actuator_udp.udp_interface
+   :members:
+   :show-inheritance:
+   :undoc-members:

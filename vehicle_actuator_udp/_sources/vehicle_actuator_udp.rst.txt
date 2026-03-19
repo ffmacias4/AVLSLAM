@@ -1,0 +1,19 @@
+vehicle\_actuator\_udp package
+==============================
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 4
+
+   vehicle_actuator_udp.actuator_node
+   vehicle_actuator_udp.udp_interface
+
+Module contents
+---------------
+
+.. automodule:: vehicle_actuator_udp
+   :members:
+   :show-inheritance:
+   :undoc-members:
